@@ -83,7 +83,7 @@ $("#gate").style.display="none";$("#main").style.display="block";scrollTo(0,0);a
 $("#go").onclick=unlock;$("#pw").onkeydown=e=>{if(e.key==="Enter")unlock()};
 $("#env").onclick=()=>{if($("#letter").classList.toggle("open"))cheer("Take your time reading this")};
 ["on a date","cute selfie","my love","me"].forEach((c,i)=>{const b=document.createElement("button");b.className="pol";
-b.innerHTML=`<span class="ph">✦<img src="0${i+1}.jpg" alt="${c}" onerror="this.remove()"></span><span class="cap hand">${c}</span><span class="bk hand">${c}</span>`;b.onclick=()=>b.classList.toggle("fl");$("#pols").append(b)});
+b.innerHTML=`<span class="ph">✦<img src="photo${i+1}.jpg" alt="${c}" onerror="this.remove()"></span><span class="cap hand">${c}</span><span class="bk hand">${c}</span>`;b.onclick=()=>b.classList.toggle("fl");$("#pols").append(b)});
 [["41OCQS2Mul3MluLUUsfadr","Anugerah Terindah Yang Pernah Kumiliki — Sheila On 7","for the destiny that has brought us together"],["5JESuE80fvausWHjcT9QVh","Aku Milikmu — Dewa 19","for a sense of belonging"],["3pCt2wRdBDa2kCisIdHWgF","To the Bone — Pamungkas","for our equal love"]].forEach(([id,n,t])=>$("#songs").insertAdjacentHTML("beforeend",`<div class="song"><b>${n}</b><span class="hand">${t}</span><iframe title="${n}" loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/track/${id}"></iframe><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/track/${id}">Open in Spotify</a></div>`));
 $$(".tabs button").forEach((b,i)=>b.onclick=()=>{$$(".tabs button").forEach((x,j)=>x.setAttribute("aria-selected",i===j));$$(".game").forEach((g,j)=>g.classList.toggle("on",i===j))});
 const ic=["🐱","🐟","🧶","💌","🍓","🎀"];let a=null,lock=false,mv=0,done=0;
