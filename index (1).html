@@ -35,6 +35,10 @@ section{max-width:900px;margin:50px auto;padding:0 16px;scroll-margin-top:70px}
 #bgm{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60}
 footer{text-align:center;padding:10px 16px 110px}
 #bq{height:420px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#4d6a86,#22364d 80%)}
+.qopt{display:block;width:100%;margin:8px 0;background:var(--mist);color:var(--ink);border:1px solid var(--line)}.qopt.ok{background:var(--sky)}.qopt.no{background:#66707d;color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.tabs button{background:var(--mist);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--blue);color:#fff}.game{display:none;text-align:center}.game.on{display:block}
+#mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:auto}.mc{aspect-ratio:1;padding:0;font-size:1.8rem;border-radius:12px;background:var(--sky)}.mc.f{background:#fff;border:1px solid var(--line)}
+#arena{position:relative;height:250px;overflow:hidden;border:2px dashed #9cc6e0;border-radius:16px;background:#f2f9fd}.fish{position:absolute;background:none;padding:0;font-size:2rem}
 </style></head><body>
 <canvas id="c3" aria-hidden="true"></canvas><div id="say" class="hand" role="status"></div>
 <audio id="au" src="glue-song.mp3" autoplay loop preload="auto"></audio>
@@ -44,7 +48,7 @@ footer{text-align:center;padding:10px 16px 110px}
 <button id="go">Unlock our story</button><p>Hint: DDMMYY — the time when you first confess your love.</p></div></div>
 <div id="main">
 <header><h2>One month of us.</h2><p>Every little moment with you is a favorite of mine.</p><p>Say hello to Mochi, then scroll to discover our story ↓</p></header>
-<nav><a href="#surat">Letter</a><a href="#foto">Memories</a><a href="#lagu">Playlist</a><a href="#buket">Flowers</a></nav>
+<nav><a href="#surat">Letter</a><a href="#foto">Memories</a><a href="#lagu">Playlist</a><a href="#play">Play</a><a href="#buket">Flowers</a></nav>
 <section id="surat"><div class="card"><h2>A letter to you</h2><button id="env">🐾 Open your letter</button><div id="letter" class="hand">
 <p>hi lovee, happy first monthsary for us! we have been through a month together. from "me" who was alone, to "us" who went through many things together and it's with you, my beloved person.</p>
 <p>i just wanna say, thank you very much because for this month you have been a good boyfriend for me. i never thought i would get the best boyfriend like you. i close the year 2026 with you.. a very beautiful new page</p>
@@ -52,6 +56,13 @@ footer{text-align:center;padding:10px 16px 110px}
 <p>really.. what a beautiful destiny to be with you, i hope we can continue to go through the next months together. i love you more than anything, i'm grateful you confessed at that time. believe me, i was really happy at that time until now. you are the real light in my dark life, thank you for coming into my life, sayang. i look forward to more beautiful things with you, Jordan</p></div></div></section>
 <section id="foto"><div class="card"><h2>Our little moments</h2><p>Tap a memory to reveal the words behind it.</p><div class="grid" id="pols"></div></div></section>
 <section id="lagu"><div class="card"><h2>The soundtrack of us</h2><p>Three songs, a thousand feelings. Turn background music off before playing a Spotify track.</p><div id="songs"></div></div></section>
+<section id="play"><div class="card"><h2>A little time with Mochi</h2>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true">Memory</button><button role="tab" aria-selected="false">Quiz</button><button role="tab" aria-selected="false">Feed Mochi</button></div>
+<div class="game on"><p>Find the matching pairs. <b id="mv">0</b> moves</p><div id="mem"></div><p class="hand" id="memr"></p></div>
+<div class="game"><p class="hand">Who will I choose on the day of our mensive?</p>
+<div id="opts"><button class="qopt">pingu</button><button class="qopt">jordan</button><button class="qopt">ferdi</button><button class="qopt">pompom</button></div><p class="hand" id="ans" role="status"></p></div>
+<div class="game"><p>Feed Mochi: catch the fish in 15 seconds. Score <b id="sc">0</b> · Time <b id="tm">15</b></p><div id="arena"></div><p><button id="cs">Start</button> <span class="hand" id="cr"></span></p></div>
+</div></section>
 <section id="buket"><div class="card"><h2>Flowers that never fade</h2><p>Tap each bud to bloom. Drag to rotate the bouquet.</p><canvas id="bq" role="img" aria-label="3D bouquet"></canvas><p style="text-align:center"><button id="bqall">Bloom them all</button></p><p class="hand" id="bqmsg" style="text-align:center"></p></div></section>
 <footer class="hand">Made with love, by Griffth ♡</footer></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -64,6 +75,8 @@ const au=$("#au"),mb=$("#bgm");au.volume=.45;
 au.onplay=()=>mb.textContent="♫ Music on";au.onpause=()=>mb.textContent="♫ Music off";
 const auto=e=>{if(e&&e.target===mb)return stop();au.play().then(stop).catch(()=>{})},ev=["pointerdown","pointerup","keydown","touchend"],stop=()=>ev.forEach(n=>removeEventListener(n,auto));
 ev.forEach(n=>addEventListener(n,auto));auto();
+$$(".qopt").forEach(b=>b.onclick=()=>{const ok=b.textContent==="jordan";$$(".qopt").forEach(x=>x.className="qopt");b.classList.add(ok?"ok":"no");
+if(ok){$("#ans").textContent="Of course, it’s always you, Jordan 🤍";cheer("Yay!")}else $("#ans").textContent="Hmm, not that one. Try again!"});
 mb.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
 const unlock=()=>{if($("#pw").value.trim()!=="161126"){$("#err").textContent="Not quite. Try again, love";return}
 $("#gate").style.display="none";$("#main").style.display="block";scrollTo(0,0);au.play().catch(()=>{});cheer("You made it! Meow")};
@@ -72,6 +85,17 @@ $("#env").onclick=()=>{if($("#letter").classList.toggle("open"))cheer("Take your
 ["on a date","cute selfie","my love","me"].forEach((c,i)=>{const b=document.createElement("button");b.className="pol";
 b.innerHTML=`<span class="ph">✦<img src="0${i+1}.jpg" alt="${c}" onerror="this.remove()"></span><span class="cap hand">${c}</span><span class="bk hand">${c}</span>`;b.onclick=()=>b.classList.toggle("fl");$("#pols").append(b)});
 [["41OCQS2Mul3MluLUUsfadr","Anugerah Terindah Yang Pernah Kumiliki — Sheila On 7","for the destiny that has brought us together"],["5JESuE80fvausWHjcT9QVh","Aku Milikmu — Dewa 19","for a sense of belonging"],["3pCt2wRdBDa2kCisIdHWgF","To the Bone — Pamungkas","for our equal love"]].forEach(([id,n,t])=>$("#songs").insertAdjacentHTML("beforeend",`<div class="song"><b>${n}</b><span class="hand">${t}</span><iframe title="${n}" loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/track/${id}"></iframe><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/track/${id}">Open in Spotify</a></div>`));
+$$(".tabs button").forEach((b,i)=>b.onclick=()=>{$$(".tabs button").forEach((x,j)=>x.setAttribute("aria-selected",i===j));$$(".game").forEach((g,j)=>g.classList.toggle("on",i===j))});
+const ic=["🐱","🐟","🧶","💌","🍓","🎀"];let a=null,lock=false,mv=0,done=0;
+[...ic,...ic].sort(()=>Math.random()-.5).forEach(x=>{const b=document.createElement("button");b.className="mc";b.setAttribute("aria-label","Memory card");b.textContent="🐾";
+b.onclick=()=>{if(lock||b.classList.contains("f"))return;b.classList.add("f");b.textContent=x;if(!a){a=b;return}$("#mv").textContent=++mv;const p=a;a=null;
+if(p.textContent===x){if(++done===6){$("#memr").textContent="You found every pair!";cheer("Amazing!")}}
+else{lock=true;setTimeout(()=>{[p,b].forEach(c=>{c.classList.remove("f");c.textContent="🐾"});lock=false},750)}};$("#mem").append(b)});
+let sc=0,left=15,iv,sp;const ar=$("#arena");
+$("#cs").onclick=()=>{clearInterval(iv);clearInterval(sp);sc=0;left=15;$("#sc").textContent=0;$("#tm").textContent=15;$("#cr").textContent="";ar.innerHTML="";
+sp=setInterval(()=>{const f=document.createElement("button");f.className="fish";f.textContent=["🐟","🐠","🐡"][Math.random()*3|0];f.setAttribute("aria-label","Fish");
+f.style.left=Math.random()*(ar.clientWidth-50)+"px";f.style.top=Math.random()*(ar.clientHeight-50)+"px";f.onclick=()=>{$("#sc").textContent=++sc;f.remove();cheer("Yum yum!")};ar.append(f);setTimeout(()=>f.remove(),1500)},550);
+iv=setInterval(()=>{$("#tm").textContent=--left;if(left<=0){clearInterval(iv);clearInterval(sp);ar.innerHTML="";$("#cr").textContent=sc>=10?"Mochi is full!":"Score "+sc+". Mochi is still hungry!"}},1000)};
 try{
 const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}),G=new THREE.SphereGeometry(1,24,18),C=new THREE.ConeGeometry(1,1,4);
 const add=(p,m,x,y,z,a,b,c,g=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(a,b,c);p.add(o);return o};
