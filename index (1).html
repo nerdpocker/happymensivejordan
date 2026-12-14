@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy First Monthsary</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#27384a;--blue:#3f7ea8;--sky:#bfe3f7;--mist:#eef2f5;--card:#fbfdfe;--line:#cfdde7;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.65 Nunito,sans-serif;background:linear-gradient(170deg,#d6eefb,var(--mist) 45%,#dde5eb) fixed}
+h2{font:700 clamp(2rem,5vw,3rem)/1.1 Fraunces,serif;color:#2f5f82;margin:0 0 8px}
+.hand{font-family:Caveat,cursive;font-size:1.5rem}
+button,.btn{font:700 .9rem Nunito,sans-serif;color:#fff;background:var(--blue);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,5vw,44px);box-shadow:0 18px 50px #3f7ea81a}
+#c3{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#say{position:fixed;z-index:6;right:14px;bottom:24%;max-width:210px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;opacity:0;transition:.25s;pointer-events:none}#say.on{opacity:1}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 6vh}
+#gate .card{width:100%;max-width:420px;text-align:center}
+#pw{width:100%;font:inherit;text-align:center;padding:11px;margin:12px 0 4px;border:1px solid var(--line);border-radius:12px}
+#err{min-height:1.6em;color:#2f5f82;font-weight:700}
+#main{display:none}
+header{min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:0 18px 7vh}
+header h2{font-size:clamp(3rem,9vw,5.5rem)}header p{margin:4px 0}
+nav{position:sticky;top:0;z-index:4;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:10px;background:#f4f8fbee;border-bottom:1px solid var(--line)}
+nav a{color:#2f5f82;text-decoration:none;font-weight:700;font-size:.85rem;padding:6px 11px}
+section{max-width:900px;margin:50px auto;padding:0 16px;scroll-margin-top:70px}
+#env,#letter{display:block;width:100%}#env{max-width:240px;height:140px;margin:14px auto;border-radius:16px;background:linear-gradient(145deg,#d8eefb,#a9d4ee);color:var(--ink);font-size:1.1rem}
+#letter{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}#letter.open{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pol{aspect-ratio:3/4;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column}
+.ph{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;background:var(--sky);display:grid;place-items:center;font-size:2.5rem}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pol .bk,.pol.fl .ph,.pol.fl .cap{display:none}.pol.fl .bk{display:grid;place-items:center;flex:1;background:#dceffa;border-radius:8px}
+.song{margin-top:18px}.song b{display:block;color:#2f5f82}.song iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin:6px 0}
+#bq{display:block;width:100%;max-width:460px;height:380px;margin:auto;touch-action:pan-y;cursor:pointer}
+#bgm{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60}
+footer{text-align:center;padding:10px 16px 110px}
+#bq{height:420px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#4d6a86,#22364d 80%)}
+</style></head><body>
+<canvas id="c3" aria-hidden="true"></canvas><div id="say" class="hand" role="status"></div>
+<audio id="au" src="glue-song.mp3" autoplay loop preload="auto"></audio>
+<button id="bgm" type="button">♫ Music off</button>
+<div id="gate"><div class="card"><h2>A little secret for you.</h2>
+<input id="pw" type="password" placeholder="password" aria-label="Password"><div id="err" role="alert"></div>
+<button id="go">Unlock our story</button><p>Hint: DDMMYY — the time when you first confess your love.</p></div></div>
+<div id="main">
+<header><h2>One month of us.</h2><p>Every little moment with you is a favorite of mine.</p><p>Say hello to Mochi, then scroll to discover our story ↓</p></header>
+<nav><a href="#surat">Letter</a><a href="#foto">Memories</a><a href="#lagu">Playlist</a><a href="#buket">Flowers</a></nav>
+<section id="surat"><div class="card"><h2>A letter to you</h2><button id="env">🐾 Open your letter</button><div id="letter" class="hand">
+<p>hi lovee, happy first monthsary for us! we have been through a month together. from "me" who was alone, to "us" who went through many things together and it's with you, my beloved person.</p>
+<p>i just wanna say, thank you very much because for this month you have been a good boyfriend for me. i never thought i would get the best boyfriend like you. i close the year 2026 with you.. a very beautiful new page</p>
+<p>it's not easy to open a new page for me, but you really believe in me with all the love you have. your affection and love never fade, but instead, it's continue to grow. i hope this can last forever... i know it's not easy but, don't ever get tired of me, okeey?! i hope my childish side can bring a little laughter into your life.. at least.</p>
+<p>really.. what a beautiful destiny to be with you, i hope we can continue to go through the next months together. i love you more than anything, i'm grateful you confessed at that time. believe me, i was really happy at that time until now. you are the real light in my dark life, thank you for coming into my life, sayang. i look forward to more beautiful things with you, Jordan</p></div></div></section>
+<section id="foto"><div class="card"><h2>Our little moments</h2><p>Tap a memory to reveal the words behind it.</p><div class="grid" id="pols"></div></div></section>
+<section id="lagu"><div class="card"><h2>The soundtrack of us</h2><p>Three songs, a thousand feelings. Turn background music off before playing a Spotify track.</p><div id="songs"></div></div></section>
+<section id="buket"><div class="card"><h2>Flowers that never fade</h2><p>Tap each bud to bloom. Drag to rotate the bouquet.</p><canvas id="bq" role="img" aria-label="3D bouquet"></canvas><p style="text-align:center"><button id="bqall">Bloom them all</button></p><p class="hand" id="bqmsg" style="text-align:center"></p></div></section>
+<footer class="hand">Made with love, by Griffth ♡</footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pick=a=>a[Math.random()*a.length|0];
+let happy=()=>{},timer;
+const say=t=>{$("#say").textContent=t;$("#say").classList.add("on");clearTimeout(timer);timer=setTimeout(()=>$("#say").classList.remove("on"),2200)};
+const cheer=t=>{say(t);happy()};
+const au=$("#au"),mb=$("#bgm");au.volume=.45;
+au.onplay=()=>mb.textContent="♫ Music on";au.onpause=()=>mb.textContent="♫ Music off";
+const auto=e=>{if(e&&e.target===mb)return stop();au.play().then(stop).catch(()=>{})},ev=["pointerdown","pointerup","keydown","touchend"],stop=()=>ev.forEach(n=>removeEventListener(n,auto));
+ev.forEach(n=>addEventListener(n,auto));auto();
+mb.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+const unlock=()=>{if($("#pw").value.trim()!=="161126"){$("#err").textContent="Not quite. Try again, love";return}
+$("#gate").style.display="none";$("#main").style.display="block";scrollTo(0,0);au.play().catch(()=>{});cheer("You made it! Meow")};
+$("#go").onclick=unlock;$("#pw").onkeydown=e=>{if(e.key==="Enter")unlock()};
+$("#env").onclick=()=>{if($("#letter").classList.toggle("open"))cheer("Take your time reading this")};
+["on a date","cute selfie","my love","me"].forEach((c,i)=>{const b=document.createElement("button");b.className="pol";
+b.innerHTML=`<span class="ph">✦<img src="0${i+1}.jpg" alt="${c}" onerror="this.remove()"></span><span class="cap hand">${c}</span><span class="bk hand">${c}</span>`;b.onclick=()=>b.classList.toggle("fl");$("#pols").append(b)});
+[["41OCQS2Mul3MluLUUsfadr","Anugerah Terindah Yang Pernah Kumiliki — Sheila On 7","for the destiny that has brought us together"],["5JESuE80fvausWHjcT9QVh","Aku Milikmu — Dewa 19","for a sense of belonging"],["3pCt2wRdBDa2kCisIdHWgF","To the Bone — Pamungkas","for our equal love"]].forEach(([id,n,t])=>$("#songs").insertAdjacentHTML("beforeend",`<div class="song"><b>${n}</b><span class="hand">${t}</span><iframe title="${n}" loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/track/${id}"></iframe><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/track/${id}">Open in Spotify</a></div>`));
+try{
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}),G=new THREE.SphereGeometry(1,24,18),C=new THREE.ConeGeometry(1,1,4);
+const add=(p,m,x,y,z,a,b,c,g=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(a,b,c);p.add(o);return o};
+const make=cv=>{const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);S.add(new THREE.HemisphereLight(0xffffff,0xb7cddd,1));const l=new THREE.DirectionalLight(0xffffff,.6);l.position.set(3,5,6);S.add(l);
+let W=0,H=0;return{S,cam,draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(w!==W||h!==H){W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}R.render(S,cam)}}};
+// grey cat
+const A=make($("#c3"));A.cam.position.z=9;
+const fur=M(0x66707d),white=M(0xf1f4f6),dark=M(0x283440),pink=M(0xf2aab8),cat=new THREE.Group();A.S.add(cat);
+add(cat,M(0x4f9fd0),0,0,0,1.7,.12,1.3);add(cat,fur,0,.9,0,1,.9,.95);add(cat,white,0,.8,.55,.65,.7,.45);
+const head=new THREE.Group();head.position.y=2;cat.add(head);add(head,fur,0,0,0,1.1,.92,1);
+const eyes=[-1,1].map(s=>{add(cat,white,s*.42,.25,.85,.26,.22,.3);add(head,fur,s*.68,.85,0,.38,.7,.2,C).rotation.set(0,.78,-s*.4);add(head,pink,s*.68,.83,.1,.2,.42,.08,C).rotation.set(0,.78,-s*.4);
+for(let k=0;k<3;k++)add(head,dark,s*1,-.3+k*.1,.72,.35,.01,.01).rotation.z=s*(k-1)*.18;return add(head,dark,s*.42,.08,.9,.12,.15,.07)});
+add(head,white,0,-.3,.85,.35,.22,.2);add(head,pink,0,-.13,.97,.09,.07,.06);
+const tail=[0,1,2,3,4,5,6,7].map(i=>add(cat,i>6?white:fur,0,0,0,.2,.2,.2));
+let jump=0,p=0,mx=0;happy=()=>jump=1;
+addEventListener("pointermove",e=>mx=e.clientX/innerWidth*2-1);
+// bouquet
+const B=make($("#bq"));B.cam.position.set(0,1.4,8.4);B.cam.lookAt(0,.9,0);const bq=new THREE.Group();B.S.add(bq);
+const two=c=>{const m=M(c);m.side=THREE.DoubleSide;return m},V=(x,y,z)=>new THREE.Vector3(x,y,z),up=V(0,1,0);
+const stem=(end,m,r)=>{const cu=new THREE.QuadraticBezierCurve3(V(0,-1,0),V(end.x*.25,.9,end.z*.25),end);bq.add(new THREE.Mesh(new THREE.TubeGeometry(cu,20,r,6),m));return cu};
+const cone=new THREE.ConeGeometry(1.25,2.1,9,1,true);cone.rotateX(Math.PI);add(bq,two(0xffe2c2),0,-.35,0,1,1,1,cone);
+const inner=new THREE.ConeGeometry(1.36,1.7,7,1,true);inner.rotateX(Math.PI);add(bq,two(0xfff6ea),0,-.02,0,1,1,1,inner).rotation.y=.4;
+const red=M(0xe2583b),ring=new THREE.TorusGeometry(.6,.07,10,40);add(bq,red,0,-.45,0,1,1,1,ring).rotation.x=Math.PI/2;
+[-1,1].forEach(d=>{add(bq,red,d*.27,-.42,.7,.28,.15,.09).rotation.z=d*.45;add(bq,red,d*.14,-.82,.7,.07,.38,.05).rotation.z=d*.3});add(bq,M(0xc9452b),0,-.46,.74,.11,.11,.09);
+for(let k=0;k<12;k++){const g=new THREE.Group();g.position.y=.8;g.rotation.order="YXZ";g.rotation.y=k*.524+.2;g.rotation.x=-(.45+(k%3)*.28);add(g,M(k%2?0x5fae8c:0x7fcfae),0,0,.95,.21,.035,.55);bq.add(g)}
+const green=M(0x5fae8c),tiny=M(0xfffdf6);
+for(let k=0;k<14;k++){const a=k*2.4,r=1+(k%3)*.24,p=V(Math.cos(a)*r,1.65+(k%4)*.22,Math.sin(a)*r);stem(p,green,.012);
+for(let j=0;j<4;j++)add(bq,tiny,p.x+Math.cos(j*1.6)*.09,p.y+(j%2)*.08,p.z+Math.sin(j*1.6)*.09,.05,.05,.05)}
+const gold=M(0xf2b134),flowers=[0xff7a59,0xffd36e,0xfff1d6,0xff8fa3,0xc9b6ff,0xffa24a,0xffd36e].map((col,i)=>{
+const a=i*1.047+.3,r=i?1.02:0,end=V(Math.cos(a)*r,i?2+(i%2)*.28:2.65,Math.sin(a)*r),cu=stem(end,green,.04);
+const f=new THREE.Group();f.position.copy(end);f.quaternion.setFromUnitVectors(up,cu.getTangent(1));f.scale.setScalar(.62);bq.add(f);
+const light=new THREE.Color(col).offsetHSL(0,0,.07),petals=[];
+[[9,.28,.6,0,M(col),-1.45,-.22],[7,.24,.47,.35,M(light),-1.52,-.62],[5,.18,.34,.1,M(col),-1.55,-1.05]].forEach(([n,sx,sz,off,m,from,to])=>{for(let k=0;k<n;k++){const q=new THREE.Group();q.rotation.order="YXZ";q.rotation.y=off+k*6.283/n;add(q,m,0,0,sz*.9,sx,.06,sz);f.add(q);petals.push({q,from,to})}});
+add(f,gold,0,.1,0,.17,.13,.17);for(let k=0;k<8;k++)add(f,gold,Math.cos(k*.785)*.17,.14,Math.sin(k*.785)*.17,.045,.06,.045);
+f.userData={o:0,t:0,petals};return f});
+let drag,count=0;const cv=$("#bq"),ray=new THREE.Raycaster();
+const bloom=f=>{if(f.userData.t)return;f.userData.t=1;if(++count===7){$("#bqmsg").textContent="Seven flowers, seven little reasons why I love you.";cheer("So beautiful")}};
+$("#bqall").onclick=()=>flowers.forEach((f,i)=>setTimeout(()=>bloom(f),i*180));
+cv.onpointerdown=e=>drag={x:e.clientX,m:0};
+cv.onpointermove=e=>{if(!drag)return;const d=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(d);bq.rotation.y+=d*.01};
+cv.onpointerup=e=>{if(drag&&drag.m<6){const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),B.cam);
+const hit=ray.intersectObjects(flowers,true)[0];if(hit){let o=hit.object;while(!o.userData.petals)o=o.parent;bloom(o)}}drag=null};
+cv.onpointercancel=()=>drag=null;
+(function loop(time){requestAnimationFrame(loop);const t=(time||0)/1000,h=Math.tan(.349)*9,w=h*innerWidth/innerHeight;
+p+=(Math.min(1,scrollY/(innerHeight*.7))-p)*.1;jump*=.95;
+const s=.85-.47*p;cat.scale.setScalar(s);cat.position.set((w-.95)*p,-.3+(-h+.6)*p+Math.sin(jump*3.14)*.8,0);
+cat.rotation.y=mx*.15;head.rotation.y=mx*.5;eyes.forEach(e=>e.scale.y=t%3.5<.12?.02:.15);
+tail.forEach((o,i)=>o.position.set(-.85-i*.08+Math.sin(t*3+i*.4)*i*.025,.3+i*.21,-.35));
+flowers.forEach(f=>{const u=f.userData;u.o+=(u.t-u.o)*.06;u.petals.forEach(({q,from,to})=>q.rotation.x=from+(to-from)*u.o)});
+if(!drag)bq.rotation.y+=.004;A.draw();B.draw()})();
+}catch(e){console.warn("3D unavailable",e)}
+</script></body></html>
